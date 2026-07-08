@@ -1,0 +1,44 @@
+version: '3.9'
+
+services:
+  # db:
+  #   image: postgres:16
+  #   container_name: restapi_db
+  #   environment:
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: password
+  #     POSTGRES_DB: rest_api_db
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - db_data:/var/lib/postgresql/data
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U postgres"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: restapi_app
+    ports:
+      - "8080:8080"
+    environment:
+      APP_ENV: production
+      APP_PORT: "8080"
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: postgres
+      DB_PASSWORD: password
+      DB_NAME: rest_api_db
+      DB_SSLMODE: disable
+      JWT_SECRET: super-secret-key-change-me
+    # depends_on:
+    #   db:
+    #     condition: service_healthy
+    restart: unless-stopped
+
+# volumes:
+  # db_data:

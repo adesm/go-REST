@@ -1,0 +1,10 @@
+.git
+.env
+*.log
+*.tmp
+*.swp
+.DS_Store
+vendor
+node_modules
+**/testdata
+**/*.md
